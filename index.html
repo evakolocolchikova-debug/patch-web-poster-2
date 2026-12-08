@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПАТЧ — веб-плакат</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="poster">
+        <!-- Блок 1. Обложка -->
+        <section class="hero" aria-label="ПАТЧ — бюро эмоций">
+            <img class="hero-logo" src="images/logo.webp" alt="ПАТЧ">
+            <img class="hero-shape hero-joy" src="images/joy.webp" alt="">
+            <img class="hero-shape hero-energy" src="images/energy.webp" alt="">
+            <img class="hero-shape hero-confidence" src="images/confidence.webp" alt="">
+            <img class="hero-shape hero-calm" src="images/calm.webp" alt="">
+        </section>
+        <!-- Блок 2. Бегущая строка -->
+<section class="emotion-marquee">
+    <div class="marquee-track">
+        <div class="marquee-group">
+            <span>радость · спокойствие · энергия · уверенность ·</span>
+            <span>радость · спокойствие · энергия · уверенность ·</span>
+            <span>радость · спокойствие · энергия · уверенность ·</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+            <span>радость · спокойствие · энергия · уверенность ·</span>
+            <span>радость · спокойствие · энергия · уверенность ·</span>
+            <span>радость · спокойствие · энергия · уверенность ·</span>
+        </div>
+    </div>
+</section>
+
+
+<!-- Блок 3 -->
+<section class="emotion-grid">
+
+    <!-- 3.1 Падающие фигуры -->
+    <div class="falling-panel">
+
+        <img src="images/joy-full.webp" alt="" class="falling-shape" style="--x: -5%; --size: 33%; --delay: -1s;">
+        <img src="images/energy-full.png" alt="" class="falling-shape" style="--x: 28%; --size: 40%; --delay: -2s;">
+        <img src="images/confidence-full.webp" alt="" class="falling-shape" style="--x: 65%; --size: 30%; --delay: -3s;">
+        <img src="images/calm-full.webp" alt="" class="falling-shape" style="--x: 48%; --size: 30%; --delay: -4s;">
+
+        <img src="images/joy-full.webp" alt="" class="falling-shape" style="--x: 70%; --size: 35%; --delay: -0.5s;">
+        <img src="images/energy-full.png" alt="" class="falling-shape" style="--x: 12%; --size: 35%; --delay: -3.5s;">
+        <img src="images/confidence-full.webp" alt="" class="falling-shape" style="--x: 5%; --size: 29%; --delay: -2.5s;">
+        <img src="images/calm-full.webp" alt="" class="falling-shape" style="--x: 35%; --size: 30%; --delay: -1.5s;">
+
+        <img src="images/joy-full.webp" alt="" class="falling-shape" style="--x: 30%; --size: 30%; --delay: -4.5s;">
+        <img src="images/energy-full.png" alt="" class="falling-shape" style="--x: 80%; --size: 36%; --delay: -5s;">
+        <img src="images/confidence-full.webp" alt="" class="falling-shape" style="--x: 20%; --size: 28%; --delay: -5.5s;">
+        <img src="images/calm-full.webp" alt="" class="falling-shape" style="--x: 68%; --size: 30%; --delay: 0s;">
+
+    </div>
+
+    <!-- 3.2 Наложение текста -->
+    <div class="sticker-panel">
+        <span style="--x: 14%; --y: 16%; --i: 0;">наклей</span>
+        <span style="--x: 30%; --y: 22%; --i: 1;">наклей</span>
+        <span style="--x: 6%; --y: 31%; --i: 2;">наклей</span>
+        <span style="--x: 36%; --y: 37%; --i: 3;">наклей</span>
+        <span style="--x: 14%; --y: 47%; --i: 4;">наклей</span>
+        <span style="--x: 30%; --y: 57%; --i: 5;">наклей</span>
+        <span style="--x: 18%; --y: 64%; --i: 6;">наклей</span>
+        <span style="--x: 34%; --y: 71%; --i: 7;">наклей</span>
+    </div>
+
+    <!-- 3.3 Расходящиеся волны -->
+   
+    <div class="wave-panel">
+    <img src="images/joy-wave-smooth.svg" alt="" class="wave-ring" style="--delay: 0s;">
+    <img src="images/joy-wave-smooth.svg" alt="" class="wave-ring" style="--delay: -0.8s;">
+    <img src="images/joy-wave-smooth.svg" alt="" class="wave-ring" style="--delay: -1.6s;">
+    <img src="images/joy-wave-smooth.svg" alt="" class="wave-ring" style="--delay: -2.4s;">
+    <img src="images/joy-wave-smooth.svg" alt="" class="wave-ring" style="--delay: -3.2s;">
+
+    <img src="images/joy-full.webp" alt="" class="wave-center">
+</div>
+  
+
+</section>
+
+<!-- Блок 4. Бегущая строка из фигур -->
+
+<section class="shape-marquee" aria-hidden="true">
+    <div class="shape-marquee-track">
+        <div class="shape-pattern"></div>
+        <div class="shape-pattern"></div>
+        <div class="shape-pattern"></div>
+        <div class="shape-pattern"></div>
+        <div class="shape-pattern"></div>
+        <div class="shape-pattern"></div>
+        <div class="shape-pattern"></div>
+    </div>
+</section>
+<section class="block5">
+    <div class="block5-line">
+    <img src="images/line-draw.svg" alt="" class="draw-line">
+</div>
+
+    <div class="block5-patches">
+    <img src="images/пг.png" alt="" class="patch patch-1">
+    <img src="images/пж.png" alt="" class="patch patch-2">
+    <img src="images/пз.png" alt="" class="patch patch-3">
+    <img src="images/пк.png" alt="" class="patch patch-4">
+</div>
+</section>
+
+<!-- Блок 6 -->
+
+<section class="block6">
+
+    <!-- 6.1 Вращающаяся звезда -->
+
+    <div class="star-panel">
+        <img src="images/energy-full.png" alt="" class="rotating-star">
+    </div>
+
+    <!-- 6.2 Шахматы -->
+
+    <div class="chess-panel">
+        <div class="chess-board">
+
+            <img src="images/calm-full.webp" class="chess-piece chess-move" style="--col:0; --row:0; --dx:1; --dy:1;" alt="">
+
+            <img src="images/energy-full.png" class="chess-piece chess-move" style="--col:2; --row:0; --dx:-1; --dy:1; --delay:-4s;" alt="">
+
+            <img src="images/calm-full.webp" class="chess-piece" style="--col:4; --row:0;" alt="">
+
+            <img src="images/calm-full.webp" class="chess-piece chess-move" style="--col:3; --row:1; --dx:1; --dy:1; --delay:-4s;" alt="">
+
+            <img src="images/energy-full.png" class="chess-piece chess-move" style="--col:5; --row:1; --dx:-1; --dy:1;" alt="">
+
+            <img src="images/calm-full.webp" class="chess-piece" style="--col:0; --row:2;" alt="">
+
+            <img src="images/energy-full.png" class="chess-piece chess-move" style="--col:2; --row:2; --dx:-1; --dy:1;" alt="">
+
+            <img src="images/confidence-full.webp" class="chess-piece chess-move" style="--col:3; --row:3; --dx:-1; --dy:1; --delay:-4s;" alt="">
+
+            <img src="images/joy-full.webp" class="chess-piece chess-move" style="--col:0; --row:4; --dx:1; --dy:-1; --delay:-4s;" alt="">
+
+            <img src="images/confidence-full.webp" class="chess-piece chess-move" style="--col:4; --row:4; --dx:1; --dy:-1;" alt="">
+
+            <img src="images/confidence-full.webp" class="chess-piece" style="--col:1; --row:5;" alt="">
+
+            <img src="images/joy-full.webp" class="chess-piece chess-move" style="--col:3; --row:5; --dx:-1; --dy:-1;" alt="">
+
+            <img src="images/joy-full.webp" class="chess-piece" style="--col:5; --row:5;" alt="">
+
+            <img src="images/confidence-full.webp" class="chess-piece" style="--col:0; --row:6;" alt="">
+
+            <img src="images/joy-full.webp" class="chess-piece" style="--col:2; --row:6;" alt="">
+
+            <img src="images/confidence-full.webp" class="chess-piece" style="--col:4; --row:6;" alt="">
+
+        </div>
+    </div>
+
+    <!-- 6.3 Выбери эмоцию -->
+
+    <div class="choose-panel">
+        <div>выбери эмоцию</div>
+        <div>выбери эмоцию</div>
+        <div>выбери <span>эмоцию</span></div>
+        <div>выбери эмоцию</div>
+        <div>выбери эмоцию</div>
+        <div>выбери эмоцию</div>
+        <div>выбери эмоцию</div>
+        <div>выбери эмоцию</div>
+        <div>выбери эмоцию</div>
+        <div>выбери эмоцию</div>
+    </div>
+
+</section>
+
+<!-- Блок 7. Финальная бегущая строка -->
+
+<section class="footer-marquee">
+    <div class="footer-track">
+
+        <div class="footer-group">
+            <span>студент колокольчикова ева</span>
+            <span>куратор николай цветников</span>
+            <span>Б26ДЗ10</span>
+        </div>
+
+        <div class="footer-group" aria-hidden="true">
+            <span>студент колокольчикова ева</span>
+            <span>куратор николай цветников</span>
+            <span>Б26ДЗ10</span>
+        </div>
+
+        <div class="footer-group" aria-hidden="true">
+            <span>студент колокольчикова ева</span>
+            <span>куратор николай цветников</span>
+            <span>Б26ДЗ10</span>
+        </div>
+
+    </div>
+</section>
+
+    </main>
+</body>
+</html>

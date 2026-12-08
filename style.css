@@ -1,0 +1,711 @@
+@import url('https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&display=swap');
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #FFFFFF;
+}
+
+.poster {
+    width: 100%;
+    max-width: 1980px;
+    margin: 0 auto;
+}
+
+/* Блок 1. Обложка 1980 × 609 */
+.hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1980 / 609;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+.hero-logo,
+.hero-shape {
+    position: absolute;
+    display: block;
+    height: auto;
+}
+
+.hero-logo {
+    left: 32.83%;
+    top: 41.05%;
+    width: 34.34%;
+    z-index: 1;
+}
+
+.hero-shape {
+    z-index: 2;
+    animation-duration: 6s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+
+.hero-joy {
+    left: 6.85%;
+    top: 0;
+    width: 27.68%;
+    animation-name: joy-enter;
+}
+
+.hero-energy {
+    left: 50.55%;
+    top: 0;
+    width: 39.65%;
+    animation-name: energy-enter;
+}
+
+.hero-confidence {
+    left: 35.65%;
+    top: 53.53%;
+    width: 12.78%;
+    animation-name: confidence-enter;
+}
+
+.hero-calm {
+    left: 64.19%;
+    top: 55.17%;
+    width: 28.23%;
+    animation-name: calm-enter;
+}
+
+/* Фигуры по очереди выезжают, задерживаются и уходят */
+@keyframes joy-enter {
+    0%, 100% { transform: translate(-120%, -110%); }
+    16%, 80% { transform: translate(0, 0); }
+}
+
+@keyframes energy-enter {
+    0%, 12%, 100% { transform: translate(130%, -110%); }
+    28%, 80% { transform: translate(0, 0); }
+}
+
+@keyframes confidence-enter {
+    0%, 24%, 100% { transform: translateY(130%); }
+    40%, 80% { transform: translateY(0); }
+}
+
+@keyframes calm-enter {
+    0%, 36%, 100% { transform: translate(100%, 110%); }
+    52%, 80% { transform: translate(0, 0); }
+}
+
+/* Если в системе отключено движение, сохраняем статичную композицию */
+@media (prefers-reduced-motion: reduce) {
+    .hero-shape {
+        animation: none;
+    }
+}
+/* Блок 2. Бегущая строка */
+
+.emotion-marquee {
+    width: 100%;
+    aspect-ratio: 1980 / 111;
+    background: #FFABD4;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    flex-shrink: 0;
+    min-width: 200%;
+    font-family: 'Geologica', sans-serif;
+    font-size: min(32px, 1.616162vw);
+    font-weight: 400;
+    color: #202020;
+    animation: marquee-scroll 18s linear infinite;
+}
+
+.marquee-group {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4em;
+    padding-right: 0.4em;
+    white-space: nowrap;
+}
+
+@keyframes marquee-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+    }
+}
+
+/* Блок 3. Общая сетка */
+
+.emotion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+}
+
+.falling-panel,
+.sticker-panel,
+.wave-panel {
+    position: relative;
+    aspect-ratio: 660 / 720;
+    overflow: hidden;
+    min-width: 0;
+}
+
+/* 3.1 Падающие фигуры */
+
+.falling-panel {
+    background: #202020;
+}
+
+.falling-shape {
+    position: absolute;
+    left: var(--x);
+    width: var(--size);
+    height: auto;
+    animation: shape-fall 6s linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes shape-fall {
+    from {
+        top: -60%;
+        transform: rotate(0deg);
+    }
+
+    to {
+        top: 110%;
+        transform: rotate(90deg);
+    }
+}
+
+/* 3.2 Наложение текста */
+
+.sticker-panel {
+    background: #C1E8FC;
+    container-type: inline-size;
+}
+
+.sticker-panel span {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    color: #202020;
+    font-family: 'Geologica', sans-serif;
+    font-size: min(108px, 5.4545vw);
+    font-size: 16.3636cqw;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0;
+
+    animation: sticker-appear 6s infinite;
+    animation-delay: calc(var(--i) * 0.22s);
+}
+
+@keyframes sticker-appear {
+    0%, 8% {
+        opacity: 0;
+        transform: translateY(-15%);
+    }
+
+    15%, 75% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    90%, 100% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+}
+
+/* 3.3 Расходящиеся волны */
+
+.wave-panel {
+    background: #202020;
+}
+
+.wave-center,
+.wave-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40%;
+    height: auto;
+    transform: translate(-50%, -50%);
+}
+
+.wave-center {
+    z-index: 2;
+}
+
+.wave-ring {
+    animation: emotion-wave 4s linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes emotion-wave {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+
+    10%, 85% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(5.5);
+        opacity: 0;
+    }
+}
+
+/* Статичная версия при отключении анимаций */
+
+@media (prefers-reduced-motion: reduce) {
+    .falling-shape {
+        animation: none;
+        top: calc(var(--x) + 10%);
+    }
+
+    .sticker-panel span {
+        animation: none;
+        opacity: 1;
+    }
+
+    .wave-ring {
+        animation: none;
+        display: none;
+    }
+}
+
+/* Блок 4. Бегущая строка из фигур */
+
+.shape-marquee {
+    width: 100%;
+    aspect-ratio: 1980 / 111;
+    background: #FFFFFF;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    container-type: inline-size;
+}
+
+.shape-marquee-track {
+    display: flex;
+    width: max-content;
+    flex-shrink: 0;
+    animation: shapes-scroll 2s linear infinite;
+}
+
+.shape-pattern {
+    flex-shrink: 0;
+    width: 18.181818cqw;
+    height: 3.787879cqw;
+
+    background-image:
+        url("images/joy-full.webp"),
+        url("images/calm-full.webp"),
+        url("images/energy-full.png"),
+        url("images/confidence-full.webp");
+
+    background-repeat: no-repeat;
+    background-size: 3.787879cqw 3.787879cqw;
+
+    background-position:
+        0 center,
+        4.545455cqw center,
+        9.090909cqw center,
+        13.636364cqw center;
+}
+
+@keyframes shapes-scroll {
+    from {
+        transform: translateX(-14.285714%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shape-marquee-track {
+        animation: none;
+    }
+}
+
+/* Блок 5 */
+
+.block5 {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.block5-line,
+.block5-patches {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 990 / 720;
+    overflow: hidden;
+    min-width: 0;
+}
+
+/* 5.1 Рисующаяся линия */
+
+.block5-line {
+    background: #F86AAF;
+}
+.draw-line {
+    position: absolute;
+    width: 100.1%;
+    height: auto;
+    left: -0.8%;
+    top: -22.22%;
+    display: block;
+    transform: scaleX(1.06);
+    transform-origin: left center;
+}
+
+/* 5.2 Выдвигающиеся пластыри */
+
+.block5-patches {
+    background: #202020;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4.04%;
+}
+
+.patch {
+    width: 19.293%;
+    height: auto;
+    flex-shrink: 0;
+    display: block;
+    transform: translateY(26.48%);
+    animation: patchRise 4.8s ease-in-out infinite;
+}
+
+.patch-1 {
+    animation-delay: 0s;
+}
+
+.patch-2 {
+    animation-delay: 0.6s;
+}
+
+.patch-3 {
+    animation-delay: 1.2s;
+}
+
+.patch-4 {
+    animation-delay: 1.8s;
+}
+
+@keyframes patchRise {
+    0%, 15%, 65%, 85%, 100% {
+        transform: translateY(26.48%);
+    }
+
+    25%, 45% {
+        transform: translateY(0);
+    }
+
+    55% {
+        transform: translateY(3.89%);
+    }
+}
+
+/* Блок 6 */
+
+.block6 {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.star-panel,
+.chess-panel,
+.choose-panel {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 660 / 720;
+    overflow: hidden;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* 6.1 Вращающаяся звезда */
+
+.star-panel {
+    background: #FFF2BE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rotating-star {
+    width: 78.7879%;
+    height: 77.0833%;
+    object-fit: contain;
+    animation: starRotation 4s linear infinite;
+}
+
+@keyframes starRotation {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 6.2 Шахматное поле */
+
+.chess-panel {
+    background: #202020;
+}
+
+.chess-board {
+    position: absolute;
+    width: 101.81818%;
+    height: 108.88889%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    background: conic-gradient(
+        #FFFFFF 0% 25%,
+        #202020 25% 50%,
+        #FFFFFF 50% 75%,
+        #202020 75% 100%
+    );
+
+    background-size: 33.333333% 28.571429%;
+}
+
+.chess-piece {
+    position: absolute;
+
+    width: 16.666667%;
+    height: 14.285714%;
+
+    left: calc(var(--col) * 100% / 6);
+    top: calc(var(--row) * 100% / 7);
+
+    padding: 2.752976%;
+    box-sizing: border-box;
+    object-fit: contain;
+    display: block;
+}
+
+.chess-move {
+    animation: chessMovement 8s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    z-index: 1;
+}
+
+@keyframes chessMovement {
+    0%, 10% {
+        transform: translate(0, 0);
+    }
+
+    25%, 35% {
+        transform: translate(
+            calc(var(--dx) * 100%),
+            calc(var(--dy) * 100%)
+        );
+    }
+
+    45%, 100% {
+        transform: translate(0, 0);
+    }
+}
+
+/* 6.3 Выбери эмоцию */
+
+.choose-panel {
+    background: #DDFF98;
+    color: #202020;
+
+    container-type: inline-size;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+    font-family: 'Geologica', sans-serif;
+    font-weight: 400;
+
+    animation: chooseBackground 4s steps(1, end) infinite;
+}
+
+.choose-panel div {
+    font-size: 11.363636cqw;
+    line-height: 0.96;
+    white-space: nowrap;
+}
+
+.choose-panel span {
+    color: #00BC0A;
+    animation: chooseWord 4s steps(1, end) infinite;
+}
+
+/* Смена цвета фона */
+
+@keyframes chooseBackground {
+    0% {
+        background-color: #DDFF98;
+    }
+
+    25% {
+        background-color: #FFF2BE;
+    }
+
+    50% {
+        background-color: #C1E8FC;
+    }
+
+    75% {
+        background-color: #FFBBA0;
+    }
+
+    100% {
+        background-color: #DDFF98;
+    }
+}
+
+/* Смена цвета слова */
+
+@keyframes chooseWord {
+    0% {
+        color: #00BC0A;
+    }
+
+    25% {
+        color: #FFBB00;
+    }
+
+    50% {
+        color: #24B0FF;
+    }
+
+    75% {
+        color: #FF5C1B;
+    }
+
+    100% {
+        color: #00BC0A;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rotating-star,
+    .chess-move,
+    .choose-panel,
+    .choose-panel span {
+        animation: none;
+    }
+}
+
+/* Блок 7. Финальная бегущая строка */
+
+.footer-marquee {
+    width: 100%;
+    aspect-ratio: 1980 / 111;
+    background: #FFABD4;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    container-type: inline-size;
+}
+
+.footer-track {
+    display: flex;
+    width: max-content;
+    flex-shrink: 0;
+    font-family: 'Geologica', sans-serif;
+    font-size: 1.616162cqw;
+    font-weight: 400;
+    color: #202020;
+    animation: footerScroll 18s linear infinite;
+}
+
+.footer-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 5.050505cqw;
+    padding-right: 5.050505cqw;
+    white-space: nowrap;
+}
+
+@keyframes footerScroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-33.333333%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-track {
+        animation: none;
+    }
+}
+/* Единая скорость бегущих строк */
+
+.marquee-group {
+    flex: 0 0 118.181818cqw;
+    box-sizing: border-box;
+    min-width: 0;
+    justify-content: flex-start;
+    gap: 0.4em;
+    padding-right: 0.4em;
+}
+
+.marquee-group span {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: justify;
+    text-align-last: justify;
+    white-space: nowrap;
+}
+
+.marquee-track {
+    min-width: 0;
+    font-size: 1.616162cqw;
+    animation-duration: 13s;
+}
+
+.shape-marquee-track {
+    animation-duration: 2s;
+}
+
+.footer-group {
+    flex: 0 0 72.727273cqw;
+    box-sizing: border-box;
+}
+
+.footer-track {
+    animation-duration: 8s;
+}
