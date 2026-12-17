@@ -682,3 +682,11 @@ body {
         animation: none;
     }
 }
+
+@media (max-width: 768px) {
+    .emotion-grid,
+    .block5,
+    .block6 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
